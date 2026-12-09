@@ -6,6 +6,10 @@ on:
     branches: [ main, master ]
 jobs:
   test:
+    environment: QA
+    env:
+      LOGIN_USERNAME: ${{ secrets.LOGIN_USERNAME }}
+      LOGIN_PASSWORD: ${{ secrets.LOGIN_PASSWORD }}
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
